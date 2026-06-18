@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScamCheck | Kiểm tra lừa đảo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="app-header">
+            <div>
+                <p class="eyebrow">Trợ lý giáo dục</p>
+                <h1>ScamCheck</h1>
+            </div>
+            <button id="themeToggle" class="icon-button" type="button" aria-label="Đổi giao diện">☾</button>
+        </header>
+
+        <main class="main-layout">
+            <section class="input-panel" aria-label="Kiểm tra tin nhắn">
+                <label class="field-label" for="messageInput">Nội dung tin nhắn</label>
+                <textarea id="messageInput" maxlength="5000" placeholder="Dán nội dung tin nhắn cần kiểm tra vào đây..."></textarea>
+                <div class="meta-row">
+                    <span id="charCount">0/5000 ký tự</span>
+                    <button id="clearBtn" class="text-button" type="button">Xóa</button>
+                </div>
+
+                <div class="sample-buttons" aria-label="Tin mẫu">
+                    <button type="button" data-sample="bank">Tin giả ngân hàng</button>
+                    <button type="button" data-sample="police">Tin giả công an</button>
+                    <button type="button" data-sample="prize">Tin trúng thưởng</button>
+                </div>
+
+                <button id="checkBtn" class="primary-button" type="button">Kiểm tra</button>
+                <p id="friendlyMessage" class="friendly-message" role="status"></p>
+            </section>
+
+            <section id="loadingArea" class="loading-area hidden" aria-live="polite">
+                <div class="spinner"></div>
+                <p>Thám tử đang phân tích...</p>
+            </section>
+
+            <section id="resultArea" class="result-area hidden" aria-label="Kết quả phân tích">
+                <div id="riskBadge" class="risk-badge">Đang chờ</div>
+                <div class="result-grid">
+                    <article>
+                        <h2>Tin gốc</h2>
+                        <p id="highlightedMessage" class="message-preview"></p>
+                    </article>
+                    <article>
+                        <h2>Dấu hiệu</h2>
+                        <ul id="signList" class="clean-list"></ul>
+                    </article>
+                    <article>
+                        <h2>Việc nên làm</h2>
+                        <ol id="actionList" class="action-list"></ol>
+                    </article>
+                </div>
+                <details class="raw-box">
+                    <summary>Phản hồi thô từ AI</summary>
+                    <pre id="rawResponse"></pre>
+                </details>
+            </section>
+
+            <section class="history-section" aria-label="Lịch sử kiểm tra">
+                <div class="section-title-row">
+                    <h2>Lịch sử gần đây</h2>
+                    <button id="clearHistoryBtn" class="text-button" type="button">Xóa lịch sử</button>
+                </div>
+                <div id="historyList" class="history-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="legal-footer">
+        ScamCheck là công cụ giáo dục do nhóm học viên phát triển và không thay thế cảnh báo chính thức từ ngân hàng hoặc cơ quan chức năng.
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
